@@ -1,0 +1,54 @@
+# Themes
+
+A theme changes the colours of the website, can add its own CSS and lets something fall through the picture. It is a single JSON file and needs no restart.
+
+```json
+{
+  "id": "my-theme",
+  "name": "My Theme",
+  "version": "1.0.0",
+  "author": "You",
+  "category": "marketplace",
+  "description": "One sentence about it.",
+  "accent_color": "#ff9dc0",
+  "tags": ["dark"],
+  "css_variables": {
+    "--page-bg": "#17121c",
+    "--panel": "#261d2d",
+    "--text": "#fbf3f7",
+    "--accent": "#ff9dc0",
+    "--accent-ink": "#2a0f1b"
+  },
+  "custom_css": ".footer { background: transparent; }",
+  "particles": { "type": "sakura", "count": 32, "speed": 0.7, "color": "#ffb7d0" }
+}
+```
+
+## Colours
+
+| Variable | Used for |
+| --- | --- |
+| `--page-bg` | the page |
+| `--panel`, `--inset`, `--inset-deep` | cards, areas inside them, and deeper ones |
+| `--hair`, `--hair-strong` | thin lines |
+| `--text`, `--text-soft`, `--muted` | text, from strong to quiet |
+| `--accent`, `--accent-soft`, `--accent-dark` | buttons and links |
+| `--accent-ink` | text on a button |
+| `--accent-tint` | background of the selected entry |
+| `--danger` | warnings |
+
+Text needs a contrast of at least 4.5 : 1 against its background. The marketplace tests check this for the main colours.
+
+**Light themes** need more care: the navigation bar, the picture on the home page, beatmap cards and dialogs have fixed dark colours. `themes/paper-light.json` in the marketplace repository shows how to give those areas dark colours of their own.
+
+## Particles
+
+`type` is `snow`, `sakura`, `neon-matrix`, `spooky-bats` or `clouds`. `count` goes from 1 to 300, `speed` from 0 to 10.
+
+## What is refused
+
+- `@import`, and `url(...)` pointing at another server; pictures have to be inside the theme as `data:`
+- CSS over 200 KB
+- values in `css_variables` that are not colours, lengths or simple words
+
+Marketplace themes contain no JavaScript.
