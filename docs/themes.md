@@ -37,9 +37,9 @@ A theme changes the colours of the website, can add its own CSS and lets somethi
 | `--accent-tint` | background of the selected entry |
 | `--danger` | warnings |
 
-Text needs a contrast of at least 4.5 : 1 against its background. The marketplace tests check this for the main colours.
+Text needs a contrast of at least 4.5 : 1 against its background. Marketplace themes are tested for this.
 
-**Light themes** need more care: the navigation bar, the picture on the home page, beatmap cards and dialogs have fixed dark colours. `themes/paper-light.json` in the marketplace repository shows how to give those areas dark colours of their own.
+**Light themes** need more care: the navigation bar, the picture on the home page, beatmap cards and dialogs have fixed dark colours. Give those areas dark colours of their own in `custom_css`, by setting the variables again for `.nav`, `.hero-band`, `.beatmapset-panel` and `.admin-dialog`.
 
 ## Particles
 

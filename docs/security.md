@@ -19,7 +19,3 @@ The checks show that a file really comes from OpenBancho and arrived unchanged. 
 - Show player text with `{{ }}`, never with `v-html`.
 - Keep keys and tokens out of the jar, the log and `state(...)`.
 - Decide what happens when your check fails. A `ClientCheck` that throws refuses the login; a `ScoreCheck` that throws accepts the score.
-
-## The signing key
-
-Whoever has it can put code on every server that uses the marketplace. It lives outside every repository, in `~/.openbancho/marketplace-signing.key`. Keep a backup offline. If it is ever stolen, every server needs an update with a new public key.

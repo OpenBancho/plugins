@@ -41,7 +41,7 @@ koneko-web also accepts a `Plugin-Class`, for plugins with a class derived from 
 The parts run in three separate programs. A static variable set in the bancho.jar part is not visible to the website. To pass something on:
 
 - **Files:** `dataDir()` is the same folder on every server. Good for settings and small amounts of data.
-- **HTTP:** the website part calls an endpoint that the bancho.jar part added, with `context.api()`. This is how the anticheat's staff page works.
+- **HTTP:** the website part calls an endpoint that the bancho.jar part added, with `context.api()`.
 
 ## When something goes wrong
 

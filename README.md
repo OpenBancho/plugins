@@ -23,8 +23,7 @@ flowchart LR
 | install, update or remove a plugin | [Installing plugins](docs/installing.md) |
 | make a theme | [Themes](docs/themes.md) |
 | know what a plugin may do, and what can go wrong | [Security](docs/security.md) |
-| sell or keep a plugin closed | [Licensing and access](docs/licensing.md) |
-| set up the anticheat | [Anticheat](docs/anticheat.md) |
+| know the difference between free and closed plugins | [Licensing and access](docs/licensing.md) |
 
 ## What is in here
 
