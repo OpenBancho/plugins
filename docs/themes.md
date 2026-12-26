@@ -2,13 +2,14 @@
 
 A theme changes the colours of the website, can add its own CSS and lets something fall through the picture. It is a single JSON file and needs no restart.
 
+To use one of your own, put it into koneko-web's `.config/themes/` folder and choose it under **Staff panel → Themes**. The file is named after the theme's `id`, here `my-theme.json`. A picture next to it (`my-theme.webp`, `.png` or `.jpg`) appears on its card. After changing the file, choose another theme and then this one again.
+
 ```json
 {
   "id": "my-theme",
   "name": "My Theme",
   "version": "1.0.0",
   "author": "You",
-  "category": "marketplace",
   "description": "One sentence about it.",
   "accent_color": "#ff9dc0",
   "tags": ["dark"],

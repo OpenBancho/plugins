@@ -10,13 +10,13 @@ Set `PLUGINS_DIR` to the same folder for bancho.jar, lazer.jar and koneko-web. W
 
 ## From the staff panel
 
-Open **Staff panel → Marketplace**. Only developers see it, and they need two-factor login.
+Open **Staff panel → Marketplace**. Only developers see it, and they need two-factor login. Click a card for all pictures, details and buttons; **Installed** lists what this server has.
 
 1. **Install** checks the signature, downloads the plugin and checks it again.
 2. **Restart all three servers.** The page shows "restart needed" until each has done so. With Docker: `docker compose restart server lazer frontend`.
 3. **Turn off** keeps the plugin and its settings. **Remove** deletes the jar and keeps the settings.
 
-Themes take effect immediately, without a restart.
+**Themes** need no restart: **Install** one, then **Apply** it. All installed themes are also under **Staff panel → Themes**, where you switch between them and the default look.
 
 A plugin that was made for one server or a few servers does not show up for everybody. Enter the access key you received with **Enter access key**.
 
