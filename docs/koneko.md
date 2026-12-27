@@ -80,7 +80,7 @@ registry.slot(PluginSlot.of(Slots.PROFILE_BOTTOM, "my-card").withOrder(10));
 | Where | Slots |
 | --- | --- |
 | every page | `page.top`, `page.bottom`, `nav.links`, `nav.actions`, `footer.links`, `footer.bottom` |
-| one page, above and below | `home`, `profile`, `leaderboard`, `beatmaps`, `beatmapset`, `login`, `register`, `connect`, `verify`, each with `.top` and `.bottom`; `score.top` and `settings.top` |
+| one page, above and below | `home`, `profile`, `leaderboard`, `beatmaps`, `beatmapset`, `login`, `register`, `connect`, `verify`, each with `.top` and `.bottom`; `score.top`, `settings.top` and `settings.bottom` (after the cards of the site) |
 | inside the player card, under the name | `profile.badges`; the component gets `userId` and `mode` |
 | inside the sign-up form, above its button | `register.form`; inputs with a `name` are sent along to `/auth/register`, where a `PluginFilter.before` can check them |
 | page of a clan | `clan.top`, `clan.bottom`; the component gets `clanId` |

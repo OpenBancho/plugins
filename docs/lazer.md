@@ -24,6 +24,7 @@ public class MyLazer implements LazerExtension {
 | `userBadges(provider)` | adds badges to player profiles | the profile is shown without them |
 | `scoreCheck(check)` | refuses a score | the score is **accepted** |
 | `clientCheck(check)` | refuses a login | the login is **refused** |
+| `addressCheck(check)` | refuses the address of a login with a sentence, or `null` | the address is allowed |
 
 **lazer.jar does not check who is calling your endpoint.** Your handler has to do that.
 

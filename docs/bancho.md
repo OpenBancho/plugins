@@ -19,6 +19,8 @@ public class MyBancho implements BanchoExtension {
 | --- | --- |
 | `command(name, description, anyPrivilege, command)` | a chat command such as `!hello`, listed by `!help` |
 | `loginCheck(check)` | can refuse a login |
+| `addressCheck(check)` | can refuse an address: logins in the game and on the website, and new accounts |
+| `nameCheck(check)` | can refuse a name, for a new account or when a player renames themselves |
 | `scoreCheck(check)` | can refuse a score before it is stored |
 | `onLogin(listener)` | after a player has logged in |
 | `onScore(listener)` | after a score has been stored |
@@ -28,7 +30,9 @@ public class MyBancho implements BanchoExtension {
 | `staffAction(action, anyPrivilege, available)` | tells the staff panel that an action exists and who may use it |
 | `unrestrictNotice(notice)` | adds a sentence to the answer after a restriction is lifted |
 
-Login and score listeners run in the background and never slow the game down. The two checks do: the player waits for them, so keep them quick and do not ask another server in them.
+`context.running(pluginId)` says whether another plugin runs on this server, for one that should rest while a bigger one does its work.
+
+Login and score listeners run in the background and never slow the game down. The checks do: the player waits for them, so keep them quick and do not ask another server in them.
 
 ## Checking logins and scores
 
@@ -38,6 +42,13 @@ A check returns `null` when everything is fine, and a reason when it is not. The
 registry.loginCheck(login -> login.client().wine() ? "This server does not allow Wine." : null);
 registry.scoreCheck(score -> score.fields().size() < 18 ? "incomplete" : null);
 ```
+
+```java
+registry.addressCheck(ip -> blocked.contains(ip) ? "This address is blocked." : null);
+registry.nameCheck(name -> name.toLowerCase(Locale.ROOT).contains("peppy") ? "This name is not allowed." : null);
+```
+
+An address and a name are checked the same way: `null` when it is fine, and otherwise a sentence that the person reads. Staff can give an account any name.
 
 `login.client()` is what the game says about itself: `version()`, `ip()`, the MD5 hashes `adaptersMd5()`, `uninstallMd5()` and `diskMd5()`, `wine()`, and `hash()`, which has all of them in one string and is sent again with every score. `LoginEvent` has the same `client()`. A cheater can change all of it, and different computers can share a value, so do not punish anybody for a single match.
 
