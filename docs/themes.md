@@ -38,6 +38,8 @@ To use one of your own, put it into koneko-web's `.config/themes/` folder and ch
 | `--accent-tint` | background of the selected entry |
 | `--danger` | warnings |
 
+Without a theme each section of the site has its own accent colour. A theme that sets these variables replaces them with one look for the whole site. To colour a single section, use its name in `custom_css`: `[data-section="beatmaps"] .page-head { ... }`. The names are `home`, `leaderboard`, `beatmaps`, `social`, `help` and `staff`.
+
 Text needs a contrast of at least 4.5 : 1 against its background. Marketplace themes are tested for this.
 
 **Light themes** need more care: the navigation bar, the picture on the home page, beatmap cards and dialogs have fixed dark colours. Give those areas dark colours of their own in `custom_css`, by setting the variables again for `.nav`, `.hero-band`, `.beatmapset-panel` and `.admin-dialog`.

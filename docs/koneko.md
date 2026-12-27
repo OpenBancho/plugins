@@ -39,12 +39,16 @@ A `.vue` file is a template and a script. There is no build step.
 
 ```html
 <template id="tournaments-view">
-    <main class="page">
+    <div class="page">
+        <site-nav></site-nav>
+        <page-head title="Tournaments" icon="fas fa-trophy"></page-head>
+
         <section class="card">
-            <h1>Tournaments</h1>
             <p v-for="name in names" :key="name">{{ name }}</p>
         </section>
-    </main>
+
+        <site-footer></site-footer>
+    </div>
 </template>
 
 <script>
@@ -61,7 +65,9 @@ A `.vue` file is a template and a script. There is no build step.
 </script>
 ```
 
-- Use the site's classes (`card`, `button`, `muted`, `small`) and variables (`--accent`, `--panel`, `--text`), so your page follows every theme.
+- `site-nav`, `page-head` and `site-footer` give a page the same frame as every other page. `page-head` takes `title`, `icon` (a Font Awesome class), `subtitle` and `tabs`, a list of `{ label, href, active }`.
+- Use the site's classes (`card`, `button`, `muted`, `small`) and variables (`--accent`, `--panel`, `--text`), so your page follows every theme. Each section of the site has its own accent colour, so never write a fixed one.
+- Administrators can limit your public pages to players who are logged in, or hide them (Settings, Frontend). The menu follows by itself; for a link of your own to such a page use `v-if="!linkHidden('/tournaments')"`.
 - `{{ }}` shows text safely. Never use `v-html` for anything a player typed.
 - Never write a closing script tag inside the script block; write `\u003c/script>`.
 
@@ -74,9 +80,13 @@ registry.slot(PluginSlot.of(Slots.PROFILE_BOTTOM, "my-card").withOrder(10));
 | Where | Slots |
 | --- | --- |
 | every page | `page.top`, `page.bottom`, `nav.links`, `nav.actions`, `footer.links`, `footer.bottom` |
-| one page, above and below | `home`, `profile`, `leaderboard`, `beatmaps`, `beatmapset`, `login`, `register`, `connect`, `score`, `verify`, each with `.top` and `.bottom`; `settings.top` |
+| one page, above and below | `home`, `profile`, `leaderboard`, `beatmaps`, `beatmapset`, `login`, `register`, `connect`, `verify`, each with `.top` and `.bottom`; `score.top` and `settings.top` |
+| inside the player card, under the name | `profile.badges`; the component gets `userId` and `mode` |
+| inside the sign-up form, above its button | `register.form`; inputs with a `name` are sent along to `/auth/register`, where a `PluginFilter.before` can check them |
+| page of a clan | `clan.top`, `clan.bottom`; the component gets `clanId` |
 | scoreboard of a beatmap | `beatmapset.scores`; the component gets `beatmap` and `scores` |
 | staff page of a player | `admin.player`; the component gets `userId`, `player`, `can` and `reload` |
+| menu of the staff panel | `admin.menu`, for a link to a staff page of your own |
 
 What the component gets arrives in the property `slotContext`. Names without a constant in `Slots` can be written as text.
 
@@ -110,6 +120,42 @@ registry.staffAction(PluginAction.get("/reports", handler).withPrivileges(4096))
 ```
 
 To show something on a player's staff page, put a component in `admin.player`. `can("my-action")` says whether this staff member may do something that your bancho.jar part offered with `staffAction(...)`.
+
+A plugin can also have its own page in the staff panel. Three parts belong together:
+
+```java
+registry.page(PluginPage.of("/admin/reports", "admin-reports-view").withTitle("Reports").withLogin())
+        .slot(PluginSlot.of(Slots.ADMIN_MENU, "reports-menu"));
+```
+
+```html
+<template id="admin-reports-view">
+    <admin-shell section="reports">
+        <section class="card">...</section>
+    </admin-shell>
+</template>
+```
+
+```html
+<template id="reports-menu">
+    <a class="admin-side-link" href="/admin/reports"
+        :class="{ 'is-active': path === '/admin/reports' }">
+        <i class="fas fa-flag" aria-hidden="true"></i>
+        <span class="admin-side-label">Reports</span>
+    </a>
+</template>
+
+<script>
+    app.component("reports-menu", {
+        template: "#reports-menu",
+        data: () => ({ path: window.location.pathname })
+    });
+</script>
+```
+
+- The name of the page's component has to start with `admin-`. Only then does the site load `admin-shell`, the frame with the menu, and only for staff.
+- The page itself is not a lock. Load everything secret through `staffAction`, which checks the caller.
+- The menu shows your link to every staff member. Hide it in your component if only some of them may use the page.
 
 ## Asking bancho.jar
 

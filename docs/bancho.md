@@ -66,6 +66,29 @@ registry.route("GET", "/api/v1/my-plugin/status", ctx -> ctx.json(Map.of("ok", t
 
 **bancho.jar does not check who is calling.** The endpoint is open to the whole internet unless your handler checks it. For staff pages, prefer a staff action on the website, which does that for you: see [koneko-web](koneko.md#staff-pages).
 
+To find out which player is calling, ask the context:
+
+```java
+registry.route("POST", "/api/v1/my-plugin/join", ctx -> {
+    BanchoCaller caller = registry.context().caller(ctx);
+    if (caller == null) {
+        ctx.status(401).json(Map.of("status", "Please log in."));
+        return;
+    }
+    join(caller.id());
+});
+```
+
+`caller` is `null` without a valid login, and for restricted or unverified accounts. Otherwise it has `id()`, `name()` and `privileges()`. It sends no answer itself.
+
+## Supporter time
+
+```java
+Instant end = context.grantSupporter(userId, 31, "payment 1234");
+```
+
+Adds days to an account and returns the new end. Time that is left is kept. The reason appears in the staff log. An unknown account or fewer than one day throws an `IllegalArgumentException`. Calling it twice adds the days twice, so a plugin that takes payments has to remember which ones it has already handled.
+
 ## Internals
 
 `context().service(Server.class)` gives access to the server's own objects. They are not in the interface package, and they can change with any release, so a plugin that uses them has to be tested with every new server version.
