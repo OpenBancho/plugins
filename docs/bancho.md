@@ -18,6 +18,8 @@ public class MyBancho implements BanchoExtension {
 | Method | What it does |
 | --- | --- |
 | `command(name, description, anyPrivilege, command)` | a chat command such as `!hello`, listed by `!help` |
+| `loginCheck(check)` | can refuse a login |
+| `scoreCheck(check)` | can refuse a score before it is stored |
 | `onLogin(listener)` | after a player has logged in |
 | `onScore(listener)` | after a score has been stored |
 | `job(name, every, task)` | a repeating task; the first run is after one interval |
@@ -26,11 +28,33 @@ public class MyBancho implements BanchoExtension {
 | `staffAction(action, anyPrivilege, available)` | tells the staff panel that an action exists and who may use it |
 | `unrestrictNotice(notice)` | adds a sentence to the answer after a restriction is lifted |
 
-Login and score listeners run in the background and never slow the game down.
+Login and score listeners run in the background and never slow the game down. The two checks do: the player waits for them, so keep them quick and do not ask another server in them.
+
+## Checking logins and scores
+
+A check returns `null` when everything is fine, and a reason when it is not. The player reads the reason of a login check; the reason of a score check only goes to the server log, and the score is dropped. If a check throws, the player gets in and the score counts.
+
+```java
+registry.loginCheck(login -> login.client().wine() ? "This server does not allow Wine." : null);
+registry.scoreCheck(score -> score.fields().size() < 18 ? "incomplete" : null);
+```
+
+`login.client()` is what the game says about itself: `version()`, `ip()`, the MD5 hashes `adaptersMd5()`, `uninstallMd5()` and `diskMd5()`, `wine()`, and `hash()`, which has all of them in one string and is sent again with every score. `LoginEvent` has the same `client()`. A cheater can change all of it, and different computers can share a value, so do not punish anybody for a single match.
+
+## Restricting accounts
+
+```java
+context.restrict(userId, "Only one account per player is allowed.");
+context.note(userId, "Same computer as peppy (2)");
+```
+
+`restrict` lasts until staff lift it. The player sees the reason. `note` only appears in the staff log. Both return `false` when the account does not exist.
+
+These methods, the two checks and `client()` came to bancho.jar in December 2026. On an older one, a plugin that uses them fails to start.
 
 ## Players
 
-`BanchoPlayer` has `id()`, `name()`, `privileges()`, `notify(text)` (a notification in the game), `message(text)` (a private message from the bot), `disconnect()` and `restrict()`. `restrict()` lasts for the session: after the next login the account is unrestricted again.
+`BanchoPlayer` has `id()`, `name()`, `privileges()`, `notify(text)` (a notification in the game), `message(text)` (a private message from the bot), `disconnect()` and `restrict()`. `restrict()` lasts for the session: after the next login the account is unrestricted again. To restrict an account for good, see [above](#restricting-accounts).
 
 Privileges are bits. Commands and staff actions need **one** of the bits you name; `0` means everybody.
 
